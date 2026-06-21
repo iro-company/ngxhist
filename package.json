@@ -1,0 +1,13 @@
+{
+  "name": "ngxhist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bucket nginx status codes per minute from an access log stream.",
+  "author": "Lukas Visser",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/histogram.test.ts"
+  }
+}
