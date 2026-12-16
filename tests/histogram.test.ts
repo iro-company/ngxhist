@@ -29,6 +29,13 @@ test("parseLines counts skipped rows", () => {
   assert.equal(result.skipped, 1);
 });
 
+test("parseLines ignores blank lines without counting them", () => {
+  const result = parseLines(`\n${SAMPLE}\n\n`);
+  assert.equal(result.entries.length, 4);
+  assert.equal(result.skipped, 0);
+  assert.equal(parseLines("").entries.length, 0);
+});
+
 test("classify maps status ranges", () => {
   assert.equal(classify(204), "2xx");
   assert.equal(classify(301), "3xx");
